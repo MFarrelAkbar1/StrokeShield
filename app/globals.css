@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Palette from reference/index.html: white, emerald brand, pale pink block, triage red/amber/green. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #04140d);
+  --ink: light-dark(#0b0f0d, #e6f1ec);
+  --mute: light-dark(#56615c, #93a59d);
+  --line: light-dark(#e1e7e3, #1d3329);
+  --panel: light-dark(#f4f8f6, #0a1e15);
+  --em: #00a86b;
+  --emd: light-dark(#00704a, #3ad9a0);
+  --pink: light-dark(#ffd6e0, #3d1a24);
+  --red: light-dark(#c8102e, #ff6b7d);
+  --redbg: light-dark(#ffe3e7, #3a0e16);
+  --amb: light-dark(#8a5d00, #f5c242);
+  --ambbg: light-dark(#fff1c7, #352a07);
+  --grn: light-dark(#00704a, #3ad9a0);
+  --grnbg: light-dark(#d8f4e8, #0c3021);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-em: var(--em);
+  --color-emd: var(--emd);
+  --color-pink: var(--pink);
+  --color-red: var(--red);
+  --color-redbg: var(--redbg);
+  --color-amb: var(--amb);
+  --color-ambbg: var(--ambbg);
+  --color-grn: var(--grn);
+  --color-grnbg: var(--grnbg);
+  --color-night: #04140d;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+:focus-visible {
+  outline: 3px solid var(--em);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@keyframes flash {
+  50% { background: var(--ambbg); }
+}
+.flash { animation: flash 1.4s ease 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
